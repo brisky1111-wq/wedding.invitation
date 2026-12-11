@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Wedding Invitation | دعوة فرح</title>
+<meta name="claude:search" content="A bilingual Arabic and English flat wedding invitation. An envelope opens to reveal an arched card with the couple’s illustration, names, date, countdown and a map location button. Elegant gold and black; similar to a digital save-the-date.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#050505;--bg2:#1c1608;--card:#0e0e0e;--ink:#f6e7c1;--gold:#d4af37;--soft:#b8a77a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#050505;--bg2:#1c1608;--card:#0e0e0e;--ink:#f6e7c1;--gold:#d4af37;--soft:#b8a77a}}
+:root[data-theme="dark"]{--bg1:#050505;--bg2:#1c1608;--card:#0e0e0e;--ink:#f6e7c1;--gold:#d4af37;--soft:#b8a77a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg1));color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;overflow-x:hidden}
+body.en{font-family:'Playfair Display',Georgia,serif}
+.lang{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:20;background:var(--card);color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:6px 16px;font:700 14px 'Cairo',sans-serif;cursor:pointer}
+.float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float i{position:absolute;bottom:-40px;font-style:normal;color:var(--gold);opacity:.5;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.intro{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s}
+.env{width:min(320px,80vw);height:210px;position:relative;cursor:pointer;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.env .back,.env .front{position:absolute;inset:0;border-radius:6px}
+.env .back{background:#161616;box-shadow:0 25px 50px rgba(0,0,0,.35);outline:1px solid #d4af37}
+.env .letter{position:absolute;left:8%;right:8%;top:8%;height:80%;z-index:1;background:#fffaf0;border-radius:4px;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 5px #fffaf0,inset 0 0 0 6px var(--gold);transition:transform .7s .35s;display:flex;align-items:center;justify-content:center;color:#3a2a1a;font:700 30px 'Playfair Display',serif}
+.env .front{z-index:2;background:#2e2e2e;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;top:0;left:0;width:100%;height:55%;background:#3a3a3a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .5s,z-index 0s .25s}
+.env .seal{position:absolute;top:44%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#d4af37;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;z-index:4;box-shadow:0 3px 8px rgba(0,0,0,.4);transition:opacity .4s}
+.env.open .flap{transform:scaleY(-1);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-140px)}
+.hint{color:var(--gold);font-size:18px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.main{display:none;position:relative;z-index:5;min-height:100vh;padding:70px 16px 40px;align-items:center;justify-content:center}
+.main.show{display:flex;animation:in 1s}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.card{width:min(440px,100%);background:var(--card);border:2px solid var(--gold);border-radius:150px 150px 26px 26px;padding:46px 22px 34px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.3),inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--gold)}
+.small{color:var(--soft);font-size:15px;margin:6px 0}
+.names{font-family:'Amiri',serif;color:var(--gold);font-size:46px;line-height:1.3;margin:14px 0}
+body.en .names{font-family:'Great Vibes',cursive;font-style:normal;font-size:54px}
+.names b{display:block;font-size:26px;color:var(--ink);font-weight:400}
+body.en .names b{font-family:'Playfair Display',serif;font-size:22px}
+.date{font-size:22px;font-weight:700;margin:16px 0 4px}
+.cd{display:flex;justify-content:center;gap:10px;margin:18px 0;direction:ltr}
+.cd div{background:var(--bg1);border:1px solid var(--gold);border-radius:50%;aspect-ratio:1;min-width:68px;display:flex;flex-direction:column;justify-content:center;padding:4px}
+.cd strong{display:block;font-size:26px;color:var(--gold);font-family:'Cairo',sans-serif}
+.cd span{font-size:12px;color:var(--soft)}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.btns a{display:block;padding:12px;border-radius:14px;text-decoration:none;font-weight:700;border:1px solid var(--gold);color:var(--gold)}
+.btns a.p{background:linear-gradient(135deg,#d4af37,#f5d97a);color:#2a1218;border-color:transparent}
+.venue{font-size:19px;font-weight:700}
+.couple{width:230px;max-width:75%;display:block;margin:0 auto 6px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.28))}
+.couple .g{animation:sway 3.5s ease-in-out infinite;transform-origin:85px 200px;filter:drop-shadow(0 0 1px #d4af37) drop-shadow(0 0 1px #d4af37)}
+.couple .b{animation:sway 3.5s ease-in-out -1.7s infinite;transform-origin:155px 200px}
+.couple .h{animation:beat 1.4s ease-in-out infinite;transform-origin:120px 28px}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+@keyframes beat{50%{transform:scale(1.25)}}
+.couple [fill="#232a55"]{fill:#0a0a0a;stroke:none}.couple [stroke="#232a55"]{stroke:#0a0a0a}
+.couple [fill="#1b1f3a"]{fill:#0a0a0a;stroke:none}
+.couple [fill="#171c3d"]{fill:#000}
+.couple [fill="#b3263a"],.couple [fill="#d9ad5a"]{fill:var(--gold)}
+.couple [stroke="#d9ad5a"]{stroke:var(--gold)}
+.couple [fill="#e8758f"]{fill:#fff}
+.couple [fill="#d9506f"]{fill:#f6e7c1}.couple [fill="#f4a6b8"]{fill:#d4af37}.couple [fill="#c0392b"]{fill:#d4af37}
+</style>
+</head>
+<body>
+<button class="lang" id="lang">English</button>
+<div class="float" id="float"></div>
+
+<section class="intro" id="intro">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="letter" id="ltr">♥</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+  </div>
+  <div class="hint" id="hint"></div>
+</section>
+
+<section class="main" id="main">
+  <div class="card" id="card">
+    <svg class="couple" viewBox="0 0 240 220" role="img" aria-label="Bride and groom">
+<path d="M14 212 V92 Q14 8 120 8 Q226 8 226 92 V212" fill="none" stroke="#d9ad5a" stroke-width="2.5"/>
+<path d="M24 212 V92 Q24 18 120 18 Q216 18 216 92 V212" fill="none" stroke="#d9ad5a" stroke-width=".8" opacity=".6"/>
+<text class="h" x="120" y="36" text-anchor="middle" font-size="20" fill="#c0392b">♥</text>
+<g class="g">
+<rect x="68" y="136" width="36" height="20" fill="#1b1f3a"/><rect x="70" y="150" width="14" height="54" fill="#1b1f3a"/><rect x="88" y="150" width="14" height="54" fill="#1b1f3a"/>
+<ellipse cx="76" cy="206" rx="11" ry="4" fill="#0b0b14"/><ellipse cx="96" cy="206" rx="11" ry="4" fill="#0b0b14"/>
+<path d="M64 90 L58 134" stroke="#232a55" stroke-width="10" stroke-linecap="round"/><circle cx="58" cy="137" r="5" fill="#f2c9a1"/>
+<path d="M58 84 Q85 68 112 84 L114 140 Q85 146 56 140 Z" fill="#232a55"/>
+<path d="M78 76 L85 124 L92 76 Z" fill="#fff"/>
+<path d="M78 76 L85 124 L68 104 Z" fill="#171c3d"/><path d="M92 76 L85 124 L102 104 Z" fill="#171c3d"/>
+<path d="M77 78 L85 82 L93 78 L93 87 L85 82 L77 87 Z" fill="#b3263a"/>
+<path d="M93 98 L102 98 L102 106 Z" fill="#fff"/><path d="M85 124 V143" stroke="#d9ad5a" stroke-width=".8"/><circle cx="80" cy="130" r="2" fill="#d9ad5a"/><circle cx="80" cy="138" r="2" fill="#d9ad5a"/>
+<path d="M104 90 Q118 104 123 118" stroke="#232a55" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="85" cy="56" r="17" fill="#f2c9a1"/>
+<path d="M67 54 Q68 34 85 35 Q102 34 103 54 Q95 44 85 45 Q75 44 67 54Z" fill="#2a1a12"/>
+<circle cx="79" cy="57" r="1.8" fill="#2a1a12"/><circle cx="91" cy="57" r="1.8" fill="#2a1a12"/>
+<path d="M79 64 Q85 69 91 64" stroke="#a0553a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</g>
+<g class="b">
+<path d="M136 48 Q155 14 174 48 L184 150 Q155 160 126 150 Z" fill="#fff" opacity=".3"/>
+<path d="M144 108 Q118 170 108 206 H202 Q192 170 166 108 Z" fill="#fff" stroke="#e3d5b8" stroke-width="1.5"/>
+<path d="M148 130 Q140 170 132 204 M162 130 Q170 170 178 204" stroke="#eadfc6" stroke-width="1" fill="none"/>
+<path d="M141 78 Q155 72 169 78 L166 112 H144 Z" fill="#fff" stroke="#e3d5b8"/>
+<rect x="144" y="106" width="22" height="5" fill="#d9ad5a"/>
+<path d="M143 90 Q128 104 123 118" stroke="#f2c9a1" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="122" cy="119" r="5" fill="#f2c9a1"/>
+<path d="M167 90 Q180 102 173 120" stroke="#f2c9a1" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M172 124 L166 140 M172 124 L178 140" stroke="#4d8a4d" stroke-width="2"/>
+<circle cx="166" cy="120" r="6" fill="#e8758f"/><circle cx="178" cy="119" r="6" fill="#f4a6b8"/><circle cx="172" cy="114" r="6" fill="#d9506f"/>
+<circle cx="155" cy="56" r="16" fill="#f2c9a1"/>
+<path d="M138 56 Q138 34 155 35 Q172 34 172 56 Q165 44 155 45 Q145 44 138 56Z" fill="#5a3320"/>
+<circle cx="155" cy="34" r="6" fill="#5a3320"/>
+<path d="M145 30 L155 22 L165 30 Z" fill="#d9ad5a"/>
+<circle cx="149" cy="58" r="1.7" fill="#2a1a12"/><circle cx="161" cy="58" r="1.7" fill="#2a1a12"/>
+<path d="M149 65 Q155 70 161 65" stroke="#c0405a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</g>
+</svg>
+<div class="small" id="t-bismillah"></div>
+    <div class="small" id="t-invite"></div>
+    <div class="names" id="names"></div>
+    <div class="small" id="t-wed"></div>
+    <div class="date" id="date"></div>
+    <div class="small" id="time"></div>
+    <div class="cd" id="cd"></div>
+    <div class="small" id="t-at"></div>
+    <div class="venue" id="venue"></div>
+    <div class="small" id="addr"></div>
+    <div class="btns">
+      <a class="p" id="map" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===== عدّل هنا بس / EDIT HERE ===== */
+const CFG = {
+  groom: {ar:"أحمد", en:"Ahmed"},
+  bride: {ar:"سارة", en:"Sara"},
+  dateISO: "2027-02-12T20:00:00",        // تاريخ ووقت الفرح
+  venue: {ar:"قاعة الماسة", en:"El Masa Hall"},
+  address: {ar:"الجيزة، مصر", en:"Giza, Egypt"},
+  mapLink: "https://maps.google.com/?q=Giza+Egypt",  // حط لينك اللوكيشن بتاعك
+  whatsapp: "201000000000"                // رقمك بصيغة دولية بدون +
+};
+/* =================================== */
+
+const T = {
+  ar:{btn:"English",hint:"اضغط لفتح الدعوة ✉",bis:"بسم الله الرحمن الرحيم",inv:"يتشرف أهل العروسين بدعوتكم لحضور حفل زفاف",wed:"وذلك يوم",at:"في",map:"📍 افتح الموقع على الخريطة",
+    d:"يوم",h:"ساعة",m:"دقيقة",s:"ثانية",and:"&"},
+  en:{btn:"عربي",hint:"Tap to open the invitation ✉",bis:"",inv:"Together with their families, invite you to celebrate the wedding of",wed:"on",at:"at",map:"📍 Open location on map",
+    d:"Days",h:"Hours",m:"Min",s:"Sec",and:"&"}
+};
+let L = "ar";
+const $ = id => document.getElementById(id);
+const target = new Date(CFG.dateISO);
+
+function render(){
+  const t = T[L];
+  document.documentElement.lang = L;
+  document.documentElement.dir = L==="ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("en", L==="en");
+  $("lang").textContent = t.btn;
+  $("hint").textContent = t.hint;
+  $("t-bismillah").textContent = t.bis;
+  $("t-invite").textContent = t.inv;
+  $("t-wed").textContent = t.wed;
+  $("t-at").textContent = t.at;
+  $("names").innerHTML = CFG.groom[L] + "<b>" + t.and + "</b>" + CFG.bride[L];
+  $("ltr").textContent = CFG.groom.en[0] + " & " + CFG.bride.en[0];
+  const loc = L==="ar" ? "ar-EG" : "en-GB";
+  $("date").textContent = target.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("time").textContent = target.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"});
+  $("venue").textContent = CFG.venue[L];
+  $("addr").textContent = CFG.address[L];
+  $("map").textContent = t.map; $("map").href = CFG.mapLink;
+  tick();
+}
+
+function tick(){
+  const t = T[L];
+  let diff = Math.max(0, target - new Date());
+  const v = [Math.floor(diff/864e5), Math.floor(diff%864e5/36e5), Math.floor(diff%36e5/6e4), Math.floor(diff%6e4/1e3)];
+  const lb = [t.d,t.h,t.m,t.s];
+  $("cd").innerHTML = v.map((n,i)=>"<div><strong>"+n+"</strong><span>"+lb[i]+"</span></div>").join("");
+}
+setInterval(tick, 1000);
+
+$("lang").onclick = () => { L = L==="ar" ? "en" : "ar"; render(); };
+
+$("env").onclick = () => {
+  $("env").classList.add("open");
+  setTimeout(() => { $("intro").style.opacity = 0; }, 2000);
+  setTimeout(() => { $("intro").style.display = "none"; $("main").classList.add("show"); }, 2600);
+};
+
+/* floating shapes */
+const fl = $("float");
+for(let i=0;i<18;i++){
+  const el = document.createElement("i");
+  el.textContent = ["✿","♥","✧","❋"][i%4];
+  el.style.left = Math.random()*100 + "%";
+  el.style.fontSize = (12+Math.random()*20) + "px";
+  el.style.animationDuration = (9+Math.random()*10) + "s";
+  el.style.animationDelay = (-Math.random()*15) + "s";
+  fl.appendChild(el);
+}
+render();
+</script>
+</body>
+</html>
